@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Exam Saathi App",
+    "description": "एंड्रॉइड स्टूडेंट्स के लिए ऑफलाइन-फ्रेंडली एग्जाम और क्विज़ ऐप।",
+    "logo": "https://cdn-icons-png.flaticon.com/512/888/888857.png",
+    "url": "./examsathi.csv",
+    "apkName": "examsathi.apk"
+  },
+  {
+    "id": 2,
+    "name": "ASGO Typing Master",
+    "description": "हिंदी और इंग्लिश टाइपिंग स्पीड बढ़ाने के लिए लाइटवेट Android ऐप।",
+    "logo": "https://cdn-icons-png.flaticon.com/512/1006/1006363.png",
+    "url": "./typingmaster.csv",
+    "apkName": "typingmaster.apk"
+  }
+]

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Tags -->
+  <title>asgo.online — App & Web Store | अंगद</title>
+  <meta name="description" content="asgo.online पर बेहतरीन वेब ऐप्स और एंड्रॉइड App apk खोजें और इंस्टॉल करें। डेवलपर: अंगद। यह पर कुछ अच्छे और बेहतरीन वेब पेजेज और उनका apk Android app मिलते है। इसकी खासियत, पहले इस्तेमाल करे, फिर विश्वास करे, फिर इंस्टॉल करे।" />
+  <meta name="keywords" content="asgo.online, app store, web store, android apk, pwa, अंगद, asgo, asgo, Asgo, Angad, angad, web app, apps apk, apk download" />
+  <meta name="author" content="अंगद" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asgo.online/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="asgo.online — App & Web Store" />
+  <meta property="og:description" content="वेब और ऐप स्टोर — डेवलपर अंगद द्वारा निर्मित।" />
+  <meta property="og:url" content="https://asgo.online/"/>
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg"/>
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/assudo/assudo.github.io/style.css" />
+</head>
+<body>
+
+  <!-- Modern Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="resetHomeView()">
+        <img src="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" alt="asgo.online Logo" class="brand-logo" loading="lazy" />
+        <div>
+          <h1 class="brand-title">asgo.online</h1>
+          <span class="brand-sub">अंगद • Play Store</span>
+        </div>
+      </div>
+
+      <div class="header-right-actions">
+        <button id="headerInstallBtn" class="install-chip-btn hidden" title="asgo.online ऐप इंस्टॉल करें">
+          <i class="fa-solid fa-download"></i>
+          <span>Install</span>
+        </button>
+
+        <button id="openSettingsBtn" class="icon-btn" title="सेटिंग्स">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Fixed 360x60 Box -->
+    <div class="ad-wrapper">
+      <div id="topAdBox" class="ad-box-360x60" aria-label="Advertisement Box">
+      </div>
+    </div>
+
+    <!-- Live Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="liveSearchInput" placeholder="यहाँ खोजें (लाइव प्रीव्यू)..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-btn hidden" title="साफ़ करें">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <div class="section-header">
+      <h2 id="currentSectionTitle">Web Applications</h2>
+      <span id="itemCountBadge" class="count-badge">0</span>
+    </div>
+
+    <div id="cardsGrid" class="cards-grid"></div>
+  </main>
+
+  <!-- Bottom Navigation (2 Tabs: Web & App) -->
+  <nav class="bottom-nav">
+    <button id="tabWebBtn" class="nav-btn active" data-tab="web">
+      <i class="fa-solid fa-globe"></i>
+      <span>Web</span>
+    </button>
+    <button id="tabAppBtn" class="nav-btn" data-tab="app">
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>App</span>
+    </button>
+  </nav>
+
+  <!-- Modern Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card settings-card">
+      <div class="modal-top">
+        <h3><i class="fa-solid fa-sliders"></i> सेटिंग्स</h3>
+        <button id="closeSettingsBtn" class="icon-btn small-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="settings-list">
+        <!-- 1. Site Name -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-globe"></i>
+            <div>
+              <strong>Site Name</strong>
+              <small>asgo.online</small>
+            </div>
+          </div>
+          <span class="pill">Active</span>
+        </div>
+
+        <!-- 2. Developer Name -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-code"></i>
+            <div>
+              <strong>Developer Name</strong>
+              <small>अंगद</small>
+            </div>
+          </div>
+          <button id="contactDevBtn" class="btn-soft">
+            <i class="fa-solid fa-envelope"></i> मेल करें
+          </button>
+        </div>
+
+        <!-- 3. Dark / Light Mode -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <div>
+              <strong>Dark / Light Mode</strong>
+              <small id="themeStatusText">Light Mode</small>
+            </div>
+          </div>
+          <button id="themeSwitchBtn" class="btn-soft">बदलें</button>
+        </div>
+
+        <!-- 4. Click Sound -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-volume-high"></i>
+            <div>
+              <strong>Click Sound</strong>
+              <small id="soundStatusText">ON</small>
+            </div>
+          </div>
+          <button id="soundSwitchBtn" class="btn-soft">चालू / बंद</button>
+        </div>
+
+        <!-- 5. Share Button -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-share-nodes"></i>
+            <div>
+              <strong>Share Site</strong>
+              <small>नाम, विवरण और लिंक शेयर करें</small>
+            </div>
+          </div>
+          <button id="shareSiteBtn" class="btn-primary-sm">
+            <i class="fa-solid fa-share"></i> शेयर करें
+          </button>
+        </div>
+
+        <!-- 6. Privacy Policy Link -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <strong>Privacy Policy</strong>
+              <small>गोपनीयता नीति देखें</small>
+            </div>
+          </div>
+          <a href="https://asgo30.github.io/rules/privacy.html" target="_blank" rel="noopener noreferrer" class="btn-soft link-btn">
+            खोलें
+          </a>
+        </div>
+
+        <!-- 7. Terms & Conditions Link -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <i class="fa-solid fa-file-contract"></i>
+            <div>
+              <strong>Terms & Conditions</strong>
+              <small>नियम और शर्तें देखें</small>
+            </div>
+          </div>
+          <a href="https://asgo30.github.io/rules/term.html" target="_blank" rel="noopener noreferrer" class="btn-soft link-btn">
+            खोलें
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/assudo/assudo.github.io/scriptd.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/assudo/assudo.github.io/script.js"></script>
+</body>
+</html>
