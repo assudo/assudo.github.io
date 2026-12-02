@@ -1,10 +1,10 @@
 [
   {
     "id": 1,
-    "name": "Exam Saathi Portal",
-    "description": "स्टूडेंट्स के लिए ऑनलाइन प्रैक्टिस और लाइव रिजल्ट पोर्टल।",
+    "name": "Computer Center Pidhi",
+    "description": "स्टूडेंट्स के लिए ऑनलाइन प्रैक्टिस और लाइव रिजल्ट पोर्टल। By pidhi Computer Center",
     "logo": "https://cdn-icons-png.flaticon.com/512/3135/3135755.png",
-    "url": "https://asgo.online"
+    "url": "https://assudo.github.io/center/"
   },
   {
     "id": 2,
