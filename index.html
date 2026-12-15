@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  
+    <!-- SEO Tags -->
+  <title>asgo.online — App & Web Store | अंगद</title>
+  <meta name="description" content="asgo.online पर बेहतरीन वेब ऐप्स और web गेम मिलते है। डेवलपर: अंगद। यह पर कुछ अच्छे और बेहतरीन वेब पेजेज मिलते है। इसकी खासियत, पहले इस्तेमाल करे, फिर विश्वास करे।" />
+  <meta name="keywords" content="asgo.online, asgo, web store, pwa, अंगद, asgo, asgo, Asgo, Angad, angad, web tools" />
+  <meta name="author" content="अंगद" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://asgo.online/" />
+  <meta name="theme-color" content="#0b1120" />
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="asgo.online — App & Web Store" />
+  <meta property="og:description" content="वेब और ऐप स्टोर — डेवलपर अंगद द्वारा निर्मित।" />
+  <meta property="og:url" content="https://asgo.online/"/>
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg"/>
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/assudo/assudo.github.io/style.css" />
+</head>
+<body>
+  <!-- Modern Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- First-Time Onboarding Modal (Name Compulsory) -->
+  <div id="onboardingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-badge">स्वागत है • asgo.online</div>
+      <h2 id="onboardingTitle">अपना नाम दर्ज करें</h2>
+      <p class="modal-desc">आगे बढ़ने के लिए कृपया अपना नाम लिखें। यह आपके मुख्य हेडर और प्रोफाइल में दिखेगा।</p>
+      <form id="onboardingForm">
+        <div class="input-group">
+          <label for="onboardingNameInput">आपका नाम *</label>
+          <input
+            type="text"
+            id="onboardingNameInput"
+            placeholder="अपना नाम लिखें"
+            maxlength="40"
+            required
+            autocomplete="name"
+          />
+        </div>
+        <button type="submit" class="btn-primary full-width">सेव करें और जारी रखें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="mainAppShell" class="app-shell">
+    <!-- Top Header -->
+    <header id="mainHeader" class="top-header">
+      <div class="brand-group">
+        <img id="headerBrandLogo" src="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" alt="asgo.online Logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span id="headerBrandName" class="brand-name">asgo.online</span>
+          <span class="brand-sub">Smart Web Hub</span>
+        </div>
+      </div>
+      <div class="user-pill" id="headerUserPill" title="आपका प्रोफाइल नाम">
+        <img id="headerUserAvatar" src="" alt="" class="header-avatar hidden" />
+        <span id="headerUserName">Guest</span>
+      </div>
+    </header>
+
+    <!-- Custom Modern PWA Install Banner (Hidden when installed) -->
+    <section id="pwaInstallBanner" class="pwa-banner hidden" aria-label="Install App">
+      <div class="pwa-banner-content">
+        <img src="https://cdn.jsdelivr.net/gh/asgo30/images/asgologo.jpg" alt="asgo.online" class="pwa-icon" />
+        <div class="pwa-text">
+          <strong id="pwaSiteTitle">asgo.online</strong>
+          <span id="pwaCreatorName">By ASGO Creator</span>
+        </div>
+      </div>
+      <div class="pwa-actions">
+        <button type="button" id="pwaInstallBtn" class="btn-install">Install</button>
+        <button type="button" id="pwaDismissBtn" class="btn-icon-close" aria-label="बंद करें">✕</button>
+      </div>
+    </section>
+
+    <!-- Tab 1: WEB TAB -->
+    <main id="tabWeb" class="tab-view active" role="tabpanel">
+      <!-- Live Search Bar -->
+      <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="liveSearchInput"
+          class="search-input"
+          placeholder="नाम से खोजें..."
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="सर्च साफ करें">✕</button>
+      </div>
+
+      <!-- Banner Ad Box (Adsterra 320x50 + Smooth Animation Until Ad Appears) -->
+      <div class="ad-section">
+        <div id="adBannerBox" class="ad-banner-box" aria-label="Advertisement">
+          <div id="adShimmerAnim" class="ad-shimmer">
+            <span class="ad-shimmer-dot"></span>
+            <span class="ad-shimmer-label">Sponsor / Ad Loading...</span>
+          </div>
+          <div id="adSlotHost" class="ad-slot-host"></div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <!-- Empty / No Match State -->
+      <div id="emptyCardsState" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <h3>कोई आइटम नहीं मिला</h3>
+        <p>कृपया किसी दूसरे नाम से खोजें।</p>
+      </div>
+    </main>
+
+    <!-- Tab 2: PROFILE TAB -->
+    <main id="tabProfile" class="tab-view" role="tabpanel">
+      <div class="profile-card glass-card">
+        <div class="avatar-upload-box">
+          <label for="profilePhotoInput" class="avatar-label" title="फोटो बदलें">
+            <img id="profilePhotoPreview" src="" alt="Profile Photo" class="profile-avatar-img hidden" />
+            <div id="profileAvatarFallback" class="profile-avatar-fallback">👤</div>
+            <span class="avatar-edit-badge">📷</span>
+          </label>
+          <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <div class="input-group">
+            <label for="profileNameInput">प्रोफाइल नाम</label>
+            <input type="text" id="profileNameInput" maxlength="40" required placeholder="अपना नाम लिखें" />
+          </div>
+          <button type="submit" class="btn-primary full-width">प्रोफाइल सेव करें</button>
+        </form>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="settings-card glass-card">
+        <div class="setting-row">
+          <div>
+            <strong>ऐप थीम (Theme)</strong>
+            <p class="setting-sub">डार्क या लाइट मोड चुनें</p>
+          </div>
+          <button type="button" id="themeToggleBtn" class="btn-secondary">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Support & Social Links -->
+      <div class="settings-card glass-card">
+        <h3 class="section-heading">सपोर्ट और सोशल मीडिया</h3>
+
+        <a id="supportEmailLink" href="mailto:asgo.online@gmail.com?subject=Support%20-%20asgo.online" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">✉️</span>
+            <span>ईमेल सपोर्ट (Contact Support)</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a id="youtubeLink" href="https://www.youtube.com/@angadcodes" target="_blank" rel="noopener noreferrer" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">▶️</span>
+            <span>YouTube Channel</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a id="instagramLink" href="https://instagram.com/asgo.online" target="_blank" rel="noopener noreferrer" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">📸</span>
+            <span>Instagram Profile</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a id="facebookLink" href="https://facebook.com/asgo.online" target="_blank" rel="noopener noreferrer" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">👍</span>
+            <span>Facebook Page</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+
+      <!-- Legal Pages (Opens External/Dedicated URLs in New Tab) -->
+      <div class="settings-card glass-card">
+        <h3 class="section-heading">कानूनी जानकारी (Legal)</h3>
+
+        <a id="termsPageLink" href="https://asgo30.github.io/rules/term.html" target="_blank" rel="noopener noreferrer" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">📄</span>
+            <span>Terms &amp; Conditions</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+
+        <a id="privacyPageLink" href="https://asgo30.github.io/rules/privacy.html" target="_blank" rel="noopener noreferrer" class="link-item">
+          <span class="link-left">
+            <span class="link-icon">🛡️</span>
+            <span>Privacy Policy</span>
+          </span>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation (2 Tabs: Web & Profile) -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn active" data-tab="tabWeb" id="navBtnWeb">
+        <span class="nav-icon">🌐</span>
+        <span class="nav-label">Web</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="tabProfile" id="navBtnProfile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/assudo/assudo.github.io/script.js"></script>
+</body>
+</html>
