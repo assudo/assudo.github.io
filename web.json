@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "id": "page_1",
+      "index": 1,
+      "name": "Computer Center Pidhi",
+      "description": "यहां पेज खाश तोर पर पीढ़ी कंप्यूटर सेंटर के स्टूडेंट के लिए बनाया गया है।",
+      "logo": "/icon-192.png",
+      "html_link": "https://assudo.github.io/center/"
+    },
+    {
+      "id": "page_2",
+      "index": 2,
+      "name": "App Two",
+      "description": "नए टैब में खुलने वाला दूसरा पेज/ऐप।",
+      "logo": "/icon-192.png",
+      "html_link": "https://example.com/app2/index.html"
+    }
+  ]
+}
