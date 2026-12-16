@@ -11,8 +11,8 @@
     {
       "id": "page_2",
       "index": 2,
-      "name": "App Two",
-      "description": "नए टैब में खुलने वाला दूसरा पेज/ऐप।",
+      "name": "Exam sathi",
+      "description": "class 10th के studens के लिए डिजाइन वेब एप्लिकेशन।",
       "logo": "/icon-192.png",
       "html_link": "https://example.com/app2/index.html"
     }
