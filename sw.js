@@ -1,5 +1,5 @@
 // Jab bhi aapko sabhi users ke phone mein naya update bhejna ho, bas is version number ko badal dein
-const MAIN_APP_VERSION = "v2.0.0";
+const MAIN_APP_VERSION = "v2.0.1";
 const CACHE_NAME = `asgo-strict-cache-${MAIN_APP_VERSION}`;
 
 // Main files jo pehli baar mein save ho jayengi
