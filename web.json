@@ -11,10 +11,10 @@
     {
       "id": "page_2",
       "index": 2,
-      "name": "Exam sathi",
-      "description": "class 10th के studens के लिए डिजाइन वेब एप्लिकेशन।",
-      "logo": "/icon-192.png",
-      "html_link": "https://example.com/app2/index.html"
+      "name": "Tower Stack 3D Game",
+      "description": "Tower Stack game में ब्लॉक सेट करके अपने माइंड को फास्ट एंड एक्टिव बनाये। ऑफलाइन।",
+      "logo": "https://cdn.jsdelivr.net/gh/asgo30/images/tower logo.jpeg",
+      "html_link": "https://cdn.jsdelivr.net/gh/assudo/tower/"
     }
   ]
 }
